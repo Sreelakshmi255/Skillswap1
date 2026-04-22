@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Represents a community member.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "bio": { "type": "string" },
+        "skillsOffered": { "type": "array", "items": { "type": "string" } },
+        "skillsWanted": { "type": "array", "items": { "type": "string" } },
+        "ratingSummary": {
+          "type": "object",
+          "properties": {
+            "average": { "type": "number" },
+            "count": { "type": "integer" },
+            "communication": { "type": "number" },
+            "knowledgeSharing": { "type": "number" },
+            "reliability": { "type": "number" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "email"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "A feedback entry from one user to another.",
+      "type": "object",
+      "properties": {
+        "reviewId": { "type": "string" },
+        "reviewerId": { "type": "string" },
+        "reviewerName": { "type": "string" },
+        "revieweeId": { "type": "string" },
+        "communication": { "type": "integer" },
+        "knowledgeSharing": { "type": "integer" },
+        "reliability": { "type": "integer" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reviewerId", "revieweeId", "communication", "knowledgeSharing", "reliability"]
+    },
+    "Skill": {
+      "title": "Skill",
+      "description": "A skill offered or requested by a user.",
+      "type": "object",
+      "properties": {
+        "skillId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["offer", "request"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "userId", "type"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Collection of user profiles."
+    },
+    "/skills/{skillId}": {
+      "schema": "Skill",
+      "description": "Collection of skills offered or requested."
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Collection of user feedback."
+    }
+  }
+}
